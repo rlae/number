@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>결과</title>
+
+  <!-- ✅ Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5 text-center">
+  <h2 class="mb-3">🎉 결과</h2>
+  <p class="fs-4">⏱ 기록: <strong>{{ time }}초</strong></p>
+
+  <hr>
+
+  <h4 class="mb-3">🏆 TOP 5 랭킹</h4>
+
+  <div class="table-responsive">
+    <table class="table table-striped table-bordered align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>순위</th>
+          <th>이름</th>
+          <th>시간(초)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in ranking %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ r.name }}</td>
+          <td>{{ r.time }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <a href="/" class="btn btn-success mt-3">다시 하기</a>
+</div>
+
+</body>
+</html>
